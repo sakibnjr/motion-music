@@ -1,0 +1,7 @@
+node_modules/
+remotion-app/node_modules/
+remotion-app/.remotion/
+.DS_Store
+Thumbs.db
+*.log
+tmp_*.wav
