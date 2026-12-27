@@ -16,7 +16,6 @@ import {
   TOTAL_DURATION_SEC,
   TokenType,
 } from './lyrics';
-import { EYE_ASCII_DARK, EYE_ASCII_LIGHT } from './eyeAscii';
 
 const LINE_HEIGHT = 96;
 const FONT_SIZE = 42;
@@ -268,42 +267,37 @@ export const CodeLyricsVideo: React.FC = () => {
         }}
       />
 
-      {/* Background ASCII Art of eye.jpeg (replaces YOUR EYES watermark) */}
+      {/* Editorial Oversized Background Watermark */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
           display: 'flex',
+          flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
           pointerEvents: 'none',
-          opacity: isDark ? 0.27 + beatKick * 0.08 : 0.21,
-          transform: `translateY(${Math.sin(timeSec * 0.35) * 14}px) scale(${1.02 + (isDark ? beatKick * 0.025 : 0)})`,
-          WebkitMaskImage:
-            'radial-gradient(ellipse 78% 58% at 50% 50%, black 48%, transparent 94%)',
-          maskImage:
-            'radial-gradient(ellipse 78% 58% at 50% 50%, black 48%, transparent 94%)',
+          opacity: isDark ? 0.055 + beatKick * 0.025 : 0.045,
+          transform: `translateY(${Math.sin(timeSec * 0.3) * 18}px)`,
         }}
       >
-        <pre
+        <div
           style={{
-            margin: 0,
-            fontFamily:
-              "'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace",
-            fontSize: '16px',
-            lineHeight: 0.96,
-            letterSpacing: '0.06em',
-            fontWeight: 600,
-            color: isDark ? '#ff79b0' : '#7a2542',
-            textShadow: isDark
-              ? '0 0 12px rgba(255, 77, 141, 0.45)'
-              : 'none',
-            whiteSpace: 'pre',
+            fontFamily: "Georgia, 'Times New Roman', serif",
+            fontStyle: 'italic',
+            fontSize: '210px',
+            fontWeight: 700,
+            letterSpacing: '0.04em',
+            lineHeight: 0.92,
+            color: isDark ? '#ff6aa2' : '#8a2346',
+            textAlign: 'center',
             userSelect: 'none',
           }}
         >
-          {isDark ? EYE_ASCII_DARK : EYE_ASCII_LIGHT}
-        </pre>
+          YOUR
+          <br />
+          EYES
+        </div>
       </div>
 
       {/* Beat Drop Shockwave Ring */}
