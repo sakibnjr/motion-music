@@ -138,15 +138,15 @@ export const CodeLyricsVideo: React.FC = () => {
   const camTargetX = Math.min(48, Math.max(-120, -(caretX - width * 0.56) * 0.28));
   const camTargetY = -(smoothLineIdx * LINE_HEIGHT - height * 0.48);
 
-  // Multi-angle cinematic camera choreography — smoothly shifts 3D angle every 2-3 lyric lines
+  // Multi-angle cinematic camera choreography — starts on the sleek upward-right angle & flows smoothly
   const CAMERA_SHOTS = [
-    { sec: 0.0, dur: 0.01, rx: 7.0, ry: 8.5, rz: 2.5, zoom: 1.0 },       // Opening hook
-    { sec: 3.65, dur: 1.05, rx: 11.5, ry: -8.0, rz: -2.4, zoom: 1.05 },  // "messing with my heart"
-    { sec: 7.7, dur: 1.1, rx: 4.5, ry: 6.5, rz: 1.8, zoom: 0.99 },       // "spend my life / drowning"
-    { sec: 14.6, dur: 0.55, rx: 12.5, ry: -11.5, rz: -3.2, zoom: 1.08 }, // BEAT DROP whip-swing
-    { sec: 18.2, dur: 1.0, rx: 8.5, ry: 9.5, rz: 2.6, zoom: 1.03 },      // "while you.mess_with" + LoopError
-    { sec: 22.25, dur: 1.1, rx: 10.5, ry: -6.5, rz: -1.8, zoom: 1.05 },  // "for life in forever"
-    { sec: 25.9, dur: 1.2, rx: 6.0, ry: -1.8, rz: -0.4, zoom: 1.02 },    // Finale settle on "return"
+    { sec: 0.0, dur: 0.01, rx: 11.5, ry: -8.0, rz: -2.4, zoom: 1.04 },   // Opening hook (sleek angle)
+    { sec: 3.65, dur: 1.05, rx: 6.0, ry: -3.0, rz: -0.9, zoom: 1.0 },    // Gentle eye-level glide
+    { sec: 7.7, dur: 1.15, rx: 13.5, ry: -10.5, rz: -3.0, zoom: 1.06 },  // Deep dreamy macro tilt
+    { sec: 14.6, dur: 0.55, rx: 15.0, ry: -13.0, rz: -3.6, zoom: 1.11 }, // BEAT DROP punch-in
+    { sec: 18.2, dur: 1.0, rx: 7.5, ry: -4.5, rz: -1.1, zoom: 1.01 },    // Pull-back for LoopError
+    { sec: 22.25, dur: 1.1, rx: 12.5, ry: -9.5, rz: -2.7, zoom: 1.06 },  // Deep glide for "forever"
+    { sec: 25.9, dur: 1.2, rx: 4.5, ry: -1.5, rz: -0.3, zoom: 1.02 },    // Finale settle on "return"
   ];
 
   let baseRx = CAMERA_SHOTS[0].rx;
